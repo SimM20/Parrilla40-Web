@@ -1,0 +1,175 @@
+source	web	size	reduced
+Assets\Art\Sprites\Environment\DayCycle\PaisajeRioGallegos.png	img/scene/paisaje-rio-gallegos.png	480x270	
+Assets\Art\Sprites\Environment\DayCycle\PaisajeBariloche.png	img/scene/paisaje-bariloche.png	480x270	
+Assets\Art\Sprites\Environment\DayCycle\PaisajeRuta.png	img/scene/paisaje-ruta.png	480x270	
+Assets\Art\Sprites\Environment\DayCycle\CieloFranjas.png	img/scene/cielo-franjas.png	1x90	
+Assets\Art\Sprites\Environment\DayCycle\Estrellas.png	img/scene/estrellas.png	480x75	
+Assets\Art\Sprites\Environment\DayCycle\Sol.png	img/scene/sol.png	26x26	
+Assets\Art\Sprites\Environment\DayCycle\HaloSol.png	img/scene/halo-sol.png	160x160	
+Assets\Art\Sprites\Environment\DayCycle\Luna.png	img/scene/luna.png	20x20	
+Assets\Art\Sprites\Environment\DayCycle\NubesLejanas.png	img/scene/nubes-lejanas.png	720x57	
+Assets\Art\Sprites\Environment\DayCycle\NubesCercanas.png	img/scene/nubes-cercanas.png	720x57	
+Assets\Art\Sprites\Environment\DayCycle\Cartel Ruta 40.png	img/scene/cartel-ruta-40.png	19x64	
+Assets\Art\Sprites\Environment\DayCycle\Pinguino\Pinguino.png	img/scene/pinguino.png	96x14	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Auto_Azul.png	img/vehicles/auto-azul.png	52x13	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Auto_Azul_Sheet.png	img/vehicles/auto-azul-sheet.png	1248x13	/4
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Auto_Blanco.png	img/vehicles/auto-blanco.png	52x13	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Auto_Blanco_Sheet.png	img/vehicles/auto-blanco-sheet.png	1248x13	/4
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Auto_Gris.png	img/vehicles/auto-gris.png	52x13	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Auto_Gris_Sheet.png	img/vehicles/auto-gris-sheet.png	1248x13	/4
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Auto_Luces.png	img/vehicles/auto-luces.png	52x13	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Auto_Luces_Sheet.png	img/vehicles/auto-luces-sheet.png	156x13	/4
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Auto_Rojo.png	img/vehicles/auto-rojo.png	52x13	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Auto_Rojo_Sheet.png	img/vehicles/auto-rojo-sheet.png	1248x13	/4
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\AutoChico_Celeste.png	img/vehicles/autochico-celeste.png	45x13	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\AutoChico_Celeste_Sheet.png	img/vehicles/autochico-celeste-sheet.png	1080x13	/4
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\AutoChico_Luces.png	img/vehicles/autochico-luces.png	45x13	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\AutoChico_Luces_Sheet.png	img/vehicles/autochico-luces-sheet.png	135x13	/4
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\AutoChico_Ocre.png	img/vehicles/autochico-ocre.png	45x13	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\AutoChico_Ocre_Sheet.png	img/vehicles/autochico-ocre-sheet.png	1080x13	/4
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\AutoChico_Verde.png	img/vehicles/autochico-verde.png	45x13	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\AutoChico_Verde_Sheet.png	img/vehicles/autochico-verde-sheet.png	1080x13	/4
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Camion_Azul.png	img/vehicles/camion-azul.png	75x24	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Camion_Azul_Sheet.png	img/vehicles/camion-azul-sheet.png	1800x24	/4
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Camion_Luces.png	img/vehicles/camion-luces.png	75x24	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Camion_Luces_Sheet.png	img/vehicles/camion-luces-sheet.png	225x24	/4
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Camion_Rojo.png	img/vehicles/camion-rojo.png	75x24	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Camion_Rojo_Sheet.png	img/vehicles/camion-rojo-sheet.png	1800x24	/4
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\CamionAcoplado_Blanco.png	img/vehicles/camionacoplado-blanco.png	102x25	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\CamionAcoplado_Blanco_Sheet.png	img/vehicles/camionacoplado-blanco-sheet.png	2448x25	/4
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\CamionAcoplado_Luces.png	img/vehicles/camionacoplado-luces.png	102x25	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\CamionAcoplado_Luces_Sheet.png	img/vehicles/camionacoplado-luces-sheet.png	306x25	/4
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\CamionAcoplado_Rojo.png	img/vehicles/camionacoplado-rojo.png	102x25	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\CamionAcoplado_Rojo_Sheet.png	img/vehicles/camionacoplado-rojo-sheet.png	2448x25	/4
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Camioneta_Blanca.png	img/vehicles/camioneta-blanca.png	56x13	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Camioneta_Blanca_Sheet.png	img/vehicles/camioneta-blanca-sheet.png	1344x13	/4
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Camioneta_Bordo.png	img/vehicles/camioneta-bordo.png	56x13	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Camioneta_Bordo_Sheet.png	img/vehicles/camioneta-bordo-sheet.png	1344x13	/4
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Camioneta_Gris.png	img/vehicles/camioneta-gris.png	56x13	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Camioneta_Gris_Sheet.png	img/vehicles/camioneta-gris-sheet.png	1344x13	/4
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Camioneta_Luces.png	img/vehicles/camioneta-luces.png	56x13	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Camioneta_Luces_Sheet.png	img/vehicles/camioneta-luces-sheet.png	168x13	/4
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Micro_Blanco.png	img/vehicles/micro-blanco.png	87x21	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Micro_Blanco_Sheet.png	img/vehicles/micro-blanco-sheet.png	2088x21	/4
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Micro_Luces.png	img/vehicles/micro-luces.png	87x21	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Micro_Luces_Sheet.png	img/vehicles/micro-luces-sheet.png	261x21	/4
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Micro_Naranja.png	img/vehicles/micro-naranja.png	87x21	
+Assets\Art\Sprites\Environment\DayCycle\Vehicles\Micro_Naranja_Sheet.png	img/vehicles/micro-naranja-sheet.png	2088x21	/4
+Assets\Art\Textures\VFX\T_SmokePuff_256.png	img/scene/humo.png	256x256	
+Assets\Art\Sprites\Stall\Parrilla Pixel.png	img/stall/parrilla.png	265x100	
+Assets\Art\Sprites\Stall\Tabla Pixel.png	img/stall/tabla.png	205x90	
+Assets\Art\Sprites\Stall\Tabla Mesa.png	img/stall/tabla-mesa.png	80x23	/6
+Assets\Art\Sprites\Stall\Mostrador Parrilla Frente.png	img/stall/mostrador-frente.png	480x145	
+Assets\Art\Sprites\Stall\Mostrador Parrilla Borde.png	img/stall/mostrador-borde.png	480x13	
+Assets\Art\Sprites\Food\Cuts\Chorizo\Chorizo Crudo.png	img/food/chorizo-crudo.png	22x13	
+Assets\Art\Sprites\Food\Cuts\Chorizo\Chorizo Hecho.png	img/food/chorizo-hecho.png	22x13	
+Assets\Art\Sprites\Food\Cuts\Chorizo\Chorizo Jugoso.png	img/food/chorizo-jugoso.png	22x13	
+Assets\Art\Sprites\Food\Cuts\Chorizo\Chorizo Muy Hecho.png	img/food/chorizo-muy-hecho.png	22x13	
+Assets\Art\Sprites\Food\Cuts\Chorizo\Chorizo Pasado.png	img/food/chorizo-pasado.png	22x13	
+Assets\Art\Sprites\Food\Cuts\Chorizo\Chorizo Quemado.png	img/food/chorizo-quemado.png	22x13	
+Assets\Art\Sprites\Food\Cuts\Tira de Asado\Tira de Asado Cruda.png	img/food/tira-crudo.png	24x25	
+Assets\Art\Sprites\Food\Cuts\Tira de Asado\Tira de Asado Hecha.png	img/food/tira-hecho.png	24x25	
+Assets\Art\Sprites\Food\Cuts\Tira de Asado\Tira de Asado Jugosa.png	img/food/tira-jugoso.png	24x25	
+Assets\Art\Sprites\Food\Cuts\Tira de Asado\Tira de Asado Muy Hecha.png	img/food/tira-muy-hecho.png	24x25	
+Assets\Art\Sprites\Food\Cuts\Tira de Asado\Tira de Asado Pasada.png	img/food/tira-pasado.png	24x25	
+Assets\Art\Sprites\Food\Cuts\Tira de Asado\Tira de Asado Quemada.png	img/food/tira-quemado.png	24x25	
+Assets\Art\Sprites\Food\Cuts\Vacio\Vacio Crudo.png	img/food/vacio-crudo.png	24x16	
+Assets\Art\Sprites\Food\Cuts\Vacio\Vacio Hecho.png	img/food/vacio-hecho.png	24x16	
+Assets\Art\Sprites\Food\Cuts\Vacio\Vacio Jugoso.png	img/food/vacio-jugoso.png	24x16	
+Assets\Art\Sprites\Food\Cuts\Vacio\Vacio Muy Hecho.png	img/food/vacio-muy-hecho.png	24x16	
+Assets\Art\Sprites\Food\Cuts\Vacio\Vacio Pasado.png	img/food/vacio-pasado.png	24x16	
+Assets\Art\Sprites\Food\Cuts\Vacio\Vacio Quemado.png	img/food/vacio-quemado.png	24x16	
+Assets\Art\Sprites\Food\Cuts\Costilla\Costilla Cruda.png	img/food/costillita-crudo.png	22x19	
+Assets\Art\Sprites\Food\Cuts\Costilla\Costilla Hecha.png	img/food/costillita-hecho.png	22x19	
+Assets\Art\Sprites\Food\Cuts\Costilla\Costilla Jugosa.png	img/food/costillita-jugoso.png	22x19	
+Assets\Art\Sprites\Food\Cuts\Costilla\Costilla Muy Hecha.png	img/food/costillita-muy-hecho.png	22x19	
+Assets\Art\Sprites\Food\Cuts\Costilla\Costilla Pasada.png	img/food/costillita-pasado.png	22x19	
+Assets\Art\Sprites\Food\Cuts\Costilla\Costilla Quemada.png	img/food/costillita-quemado.png	22x19	
+Assets\Art\Sprites\Food\Cuts\Paty\Paty Crudo.png	img/food/paty-crudo.png	22x22	
+Assets\Art\Sprites\Food\Cuts\Paty\Paty Hecho.png	img/food/paty-hecho.png	22x22	
+Assets\Art\Sprites\Food\Cuts\Paty\Paty Jugoso.png	img/food/paty-jugoso.png	22x22	
+Assets\Art\Sprites\Food\Cuts\Paty\Paty Muy Hecho.png	img/food/paty-muy-hecho.png	22x22	
+Assets\Art\Sprites\Food\Cuts\Paty\Paty Pasado.png	img/food/paty-pasado.png	22x22	
+Assets\Art\Sprites\Food\Cuts\Paty\Paty Quemado.png	img/food/paty-quemado.png	22x22	
+Assets\Art\Sprites\Food\Cuts\Chinchulin\Chinchulin Crudo.png	img/food/chinchulin-crudo.png	21x22	
+Assets\Art\Sprites\Food\Cuts\Chinchulin\Chinchulin Hecho.png	img/food/chinchulin-hecho.png	21x22	
+Assets\Art\Sprites\Food\Cuts\Chinchulin\Chinchulin Jugoso.png	img/food/chinchulin-jugoso.png	21x22	
+Assets\Art\Sprites\Food\Cuts\Chinchulin\Chinchulin Muy Hecho.png	img/food/chinchulin-muy-hecho.png	21x22	
+Assets\Art\Sprites\Food\Cuts\Chinchulin\Chinchulin Pasado.png	img/food/chinchulin-pasado.png	21x22	
+Assets\Art\Sprites\Food\Cuts\Chinchulin\Chinchulin Quemado.png	img/food/chinchulin-quemado.png	21x22	
+Assets\Art\Sprites\Food\Cuts\Pollo\Pollo Crudo.png	img/food/pata-de-pollo-crudo.png	20x20	
+Assets\Art\Sprites\Food\Cuts\Pollo\Pollo Hecho.png	img/food/pata-de-pollo-hecho.png	20x20	
+Assets\Art\Sprites\Food\Cuts\Pollo\Pollo Jugoso.png	img/food/pata-de-pollo-jugoso.png	20x20	
+Assets\Art\Sprites\Food\Cuts\Pollo\Pollo Muy Hecho.png	img/food/pata-de-pollo-muy-hecho.png	20x20	
+Assets\Art\Sprites\Food\Cuts\Pollo\Pollo Pasado.png	img/food/pata-de-pollo-pasado.png	20x20	
+Assets\Art\Sprites\Food\Cuts\Pollo\Pollo Quemado.png	img/food/pata-de-pollo-quemado.png	20x20	
+Assets\Art\Sprites\Food\Cuts\Matambre\Matambre Crudo.png	img/food/matambre-crudo.png	16x22	
+Assets\Art\Sprites\Food\Cuts\Matambre\Matambre Hecho.png	img/food/matambre-hecho.png	16x22	
+Assets\Art\Sprites\Food\Cuts\Matambre\Matambre Jugoso.png	img/food/matambre-jugoso.png	16x22	
+Assets\Art\Sprites\Food\Cuts\Matambre\Matambre Muy Hecho.png	img/food/matambre-muy-hecho.png	16x22	
+Assets\Art\Sprites\Food\Cuts\Matambre\Matambre Pasado.png	img/food/matambre-pasado.png	16x22	
+Assets\Art\Sprites\Food\Cuts\Matambre\Matambre Quemado.png	img/food/matambre-quemado.png	16x22	
+Assets\Art\Sprites\Food\Cuts\Choripan\Choripan Crudo.png	img/food/choripan-crudo.png	21x15	
+Assets\Art\Sprites\Food\Cuts\Choripan\Choripan Hecho.png	img/food/choripan-hecho.png	21x15	
+Assets\Art\Sprites\Food\Cuts\Choripan\Choripan Jugoso.png	img/food/choripan-jugoso.png	21x15	
+Assets\Art\Sprites\Food\Cuts\Choripan\Choripan Muy Hecho.png	img/food/choripan-muy-hecho.png	21x15	
+Assets\Art\Sprites\Food\Cuts\Choripan\Choripan Pasado.png	img/food/choripan-pasado.png	21x15	
+Assets\Art\Sprites\Food\Cuts\Choripan\Choripan Quemado.png	img/food/choripan-quemado.png	21x15	
+Assets\Art\Sprites\Food\Breads\Pan de Paty.png	img/food/pan-de-paty.png	17x15	
+Assets\Art\Sprites\Food\Breads\Pan Flauta.png	img/food/pan-flauta.png	13x17	
+Assets\Art\Sprites\Food\Sides\Ensalada Papa y Huevo.png	img/food/ensalada-papa-y-huevo.png	20x20	
+Assets\Art\Sprites\Food\Sides\Ensalada Verde.png	img/food/ensalada-verde.png	20x20	
+Assets\Art\Sprites\Food\Sides\Papas Fritas.png	img/food/papas-fritas.png	20x20	
+Assets\Art\Sprites\Food\Sauces\Chimichurri.png	img/food/chimichurri.png	8x17	
+Assets\Art\Sprites\Food\Sauces\Salsa Criolla.png	img/food/salsa-criolla.png	8x17	
+Assets\Art\Sprites\Coal\Carbon Apagado.png	img/coal/carbon-apagado.png	13x14	
+Assets\Art\Sprites\Coal\Carbon Ceniza.png	img/coal/carbon-ceniza.png	13x14	
+Assets\Art\Sprites\Coal\Carbon Prendido (Fase 1).png	img/coal/carbon-prendido-fase-1.png	13x14	
+Assets\Art\Sprites\Coal\Carbon Prendido (Fase 2).png	img/coal/carbon-prendido-fase-2.png	13x14	
+Assets\Art\Sprites\Coal\Carbon Prendido (Fase 3).png	img/coal/carbon-prendido-fase-3.png	13x14	
+Assets\Art\Sprites\Customers\Personaje POV 1.png	img/customers/pov1.png	300x500	
+Assets\Art\Sprites\Customers\Idle\Personaje POV 1 Idle.png	img/customers/pov1-idle.png	1500x1000	
+Assets\Art\Sprites\Customers\Enojado\Personaje POV 1 Enojado.png	img/customers/pov1-enojado.png	1500x1000	
+Assets\Art\Sprites\Customers\Personaje POV 2.png	img/customers/pov2.png	300x500	
+Assets\Art\Sprites\Customers\Idle\Personaje POV 2 Idle.png	img/customers/pov2-idle.png	1200x1000	
+Assets\Art\Sprites\Customers\Enojado\Personaje POV 2 Enojado.png	img/customers/pov2-enojado.png	1200x1000	
+Assets\Art\Sprites\Customers\Personaje POV 3.png	img/customers/pov3.png	300x500	
+Assets\Art\Sprites\Customers\Idle\Personaje POV 3 Idle.png	img/customers/pov3-idle.png	1500x1000	
+Assets\Art\Sprites\Customers\Enojado\Personaje POV 3 Enojado.png	img/customers/pov3-enojado.png	1500x1000	
+Assets\Art\Sprites\Customers\Personaje POV 4.png	img/customers/pov4.png	300x500	
+Assets\Art\Sprites\Customers\Idle\Personaje POV 4 Idle.png	img/customers/pov4-idle.png	1200x1000	
+Assets\Art\Sprites\Customers\Enojado\Personaje POV 4 Enojado.png	img/customers/pov4-enojado.png	1200x1000	
+Assets\Art\Sprites\Customers\Personaje POV 5.png	img/customers/pov5.png	300x500	
+Assets\Art\Sprites\Customers\Idle\Personaje POV 5 Idle.png	img/customers/pov5-idle.png	1200x1500	
+Assets\Art\Sprites\Customers\Enojado\Personaje POV 5 Enojado.png	img/customers/pov5-enojado.png	1200x1500	
+Assets\Art\Sprites\Customers\Personaje POV 6.png	img/customers/pov6.png	300x500	
+Assets\Art\Sprites\Customers\Idle\Personaje POV 6 Idle.png	img/customers/pov6-idle.png	1500x1000	
+Assets\Art\Sprites\Customers\Enojado\Personaje POV 6 Enojado.png	img/customers/pov6-enojado.png	1500x1000	
+Assets\Art\Sprites\UI\HUD\HUD Casilla.png	img/ui/hud-casilla.png	16x16	
+Assets\Art\Sprites\UI\HUD\HUD Icono Clientes.png	img/ui/hud-icono-clientes.png	16x15	
+Assets\Art\Sprites\UI\HUD\HUD Icono Dia.png	img/ui/hud-icono-dia.png	16x13	
+Assets\Art\Sprites\UI\HUD\HUD Icono Dinero.png	img/ui/hud-icono-dinero.png	19x20	
+Assets\Art\Sprites\UI\HUD\HUD Icono Hora.png	img/ui/hud-icono-hora.png	19x19	
+Assets\Art\Sprites\UI\HUD\HUD Panel Lateral.png	img/ui/hud-panel-lateral.png	16x16	
+Assets\Art\Sprites\UI\HUD\HUD Pausa.png	img/ui/hud-pausa.png	20x19	
+Assets\Art\Sprites\UI\HUD\HUD Pestana.png	img/ui/hud-pestana.png	12x16	
+Assets\Art\Sprites\UI\HUD\HUD Placa Corta.png	img/ui/hud-placa-corta.png	48x19	
+Assets\Art\Sprites\UI\HUD\HUD Placa.png	img/ui/hud-placa.png	68x19	
+Assets\Art\Sprites\UI\HUD\HUD Strike X.png	img/ui/hud-strike-x.png	11x11	
+Assets\Art\Sprites\UI\Buttons\Proposals\Panel_Ruta.png	img/ui/panel-ruta.png	48x48	/4
+Assets\Art\Sprites\UI\Buttons\Proposals\Night\Panel_Ruta_Noche.png	img/ui/panel-ruta-noche.png	48x48	/4
+Assets\Art\Sprites\UI\Buttons\Proposals\Boton_Ruta.png	img/ui/boton-ruta.png	100x25	/4
+Assets\Art\Sprites\UI\Buttons\Proposals\Boton_Ruta_Seleccionado.png	img/ui/boton-ruta-sel.png	100x25	/4
+Assets\Art\Sprites\UI\Buttons\Proposals\Night\Boton_Ruta_Noche.png	img/ui/boton-ruta-noche.png	100x25	/4
+Assets\Art\Sprites\UI\Buttons\Proposals\Flecha_Ruta_Der.png	img/ui/flecha-der.png	15x15	/4
+Assets\Art\Sprites\UI\Menus\Panel_Ruta_Clausurado.png	img/ui/panel-clausurado.png	280x210	/4
+Assets\Art\Sprites\UI\Menus\Faja_Clausurado.png	img/ui/faja-clausurado.png	155x18	/4
+Assets\Art\Sprites\UI\Icono\Icono Parrilla40 1024.png	img/ui/icono.png	128x128	/8
+Assets\Art\Sprites\UI\Elements\Alerta Quemado.png	img/ui/alerta-quemado.png	16x17	
+Assets\Art\Sprites\UI\Elements\Fondo para Textos Corto.png	img/ui/fondo-textos.png	60x40	/5
+Assets\Art\Sprites\UI\Ticket\TicketPaper.png	img/ui/ticket-paper.png	24x24	
+Assets\Art\Sprites\UI\Cursor\Cursor_FlechaMadera.png	img/ui/cursor-flechamadera.png	16x16	/2
+Assets\Art\Sprites\UI\Cursor\Cursor_Pala.png	img/ui/cursor-pala.png	16x16	/2
+Assets\Art\Sprites\UI\Cursor\Cursor_Pinza.png	img/ui/cursor-pinza.png	16x16	/2
+Assets\Art\Sprites\UI\Cursor\Cursor_Tenedor.png	img/ui/cursor-tenedor.png	16x16	/2
+Assets/Art/Fonts/ParripolloPixel.ttf	fonts/ParripolloPixel.ttf		
