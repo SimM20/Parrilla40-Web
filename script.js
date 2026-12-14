@@ -134,7 +134,7 @@
     { name: 'Quemado',    file: 'quemado',  color: '#c9b9a5', fill: '#3d3330', heat: 1,   verdict: 'Se va sin pagar — strike', cls: 'is-bad'  }
   ];
   // Cortes que todavía no tienen sprite "Quemado" en el juego.
-  const NO_BURNT_SPRITE = new Set(['vacio', 'choripan']);
+  const NO_BURNT_SPRITE = new Set();
 
   const meatImg  = $('#cookMeat');
   const stateEl  = $('#cookState');
