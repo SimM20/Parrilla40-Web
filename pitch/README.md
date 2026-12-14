@@ -31,7 +31,11 @@ English. Reduced motion jumps between stops instead of driving. No audio.
 
 - Copy (both languages), stop order and roadside props: `js/content.js`. Props are drawn in game pixels
   (the game canvas is 480 × 270) next to their stop.
-- Engine (camera, day cycle, traffic, penguins, copy reveal, route bar): `js/pitch.js`. Styles: `css/pitch.css`.
+- Engine (camera, day cycle, traffic, penguins, copy reveal, route bar, loading curtain): `js/pitch.js`. Styles: `css/pitch.css`.
+- Motion from the LoopSmith animation library (`D:\Git\LibreriaDeAnimaciones`): `js/vendor/loopsmith/` holds its
+  `type` (masked letter reveal of the titles) and `loader` (the KM odometer curtain); `js/motion.js` adapts its
+  letter cascade (logo) and scramble (kickers) to plain text and counts up the big number.
+- Version 1 is saved as the git tag `pitch-v1`.
 - Facts come from the game project (`D:\Git\Project_Parripollo`, read only). The cozy figure is from PC Gamer
   (2026, "'Cozy' has grown over 250% on Steam since 2024").
 

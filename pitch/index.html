@@ -9,8 +9,12 @@
   <link rel="icon" href="assets/img/ui/icono.png">
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/pitch.css">
+  <noscript><style>.loader { display: none; }</style></noscript>
   <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/loopsmith/type.js" defer></script>
+  <script src="js/vendor/loopsmith/loader.js" defer></script>
   <script src="js/content.js" defer></script>
+  <script src="js/motion.js" defer></script>
   <script src="js/pitch.js" defer></script>
 </head>
 <body>
@@ -48,6 +52,12 @@
       <p class="route__km" id="km" aria-hidden="true">KM 0</p>
     </nav>
     <p class="sr-only" id="live" aria-live="polite"></p>
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="ls-loader" data-ls-loader>
+        <img class="loader__mark" data-ls-loader-mark src="assets/img/scene/cartel-ruta-40.png" alt="">
+        <p class="loader__count">KM <span data-ls-count>000</span></p>
+      </div>
+    </div>
     <noscript><p class="noscript">Esta presentación necesita JavaScript. <a href="../">Volver a parrilla40.com.ar</a></p></noscript>
   </main>
 </body>

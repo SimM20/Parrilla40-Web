@@ -6,6 +6,7 @@
   const P = window.PITCH;
   const A = 'assets/img/';
   const H = 270, Y0 = 42, PROPS_DY = Y0 - 30, GROUND = Y0 + 124, FAR = Y0 + 99, NEAR = Y0 + 117, SCEN = 0.6;
+  const VS = 1.5; // vehicles are drawn a bit larger than in the game so they read at pitch distance
   const $ = (id) => document.getElementById(id);
   const make = (tag, cls, parent, html = '') => {
     const e = document.createElement(tag);
@@ -27,6 +28,7 @@
   let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'es';
   let u = 4, vw = 480, narrow = false;
   let cam = START, target = START, vel = 0, t = 0, idle = 0, snapped = true, active = -1;
+  let ready = reduce || !window.LoopSmithMotion?.loader || !window.gsap; // reveals wait for the loading curtain
   const layers = { scenery: $('scenery'), road: $('road'), ground: $('ground'), props: $('props'), beams: $('beams') };
 
   /* ---------- Day cycle: keys by hour ---------- */
@@ -69,11 +71,16 @@
         `left:${from - 70}px;top:${GROUND}px;width:${to - from + 70}px;height:${H - GROUND}px;background-image:url(${A}scene/${p.img}.png);background-position:0 -124px;${fade}`);
     });
     make('i', 'bed', layers.ground).setAttribute('style', `left:${START - 3000}px;top:${GROUND}px;width:${END - START + 6000}px;height:${H - GROUND}px`);
-    // Route 40 shields between stops.
-    for (let i = 0; i < X.length - 1; i += 1) {
-      make('img', 'shield', layers.props).setAttribute('style', `left:${X[i] + P.spacing * 0.55}px;top:94px`);
+    // A Route 40 shield on the roadside of every stop (intro and end draw their own); layout() keeps it inside the view.
+    for (let i = 1; i < X.length - 1; i += 1) {
+      const e = make('img', 'shield', layers.props);
+      e.src = `${A}scene/cartel-ruta-40.png`;
+      e.alt = '';
+      e.style.top = '94px';
+      shields.push([e, X[i]]);
     }
-    layers.props.querySelectorAll('.shield').forEach((e) => { e.src = `${A}scene/cartel-ruta-40.png`; e.alt = ''; });
+    // Dust behind our pickup while it drives.
+    for (let i = 0; i < 14; i += 1) dust.push({ e: make('i', 'dust', layers.road), life: 0 });
     // Penguins on the Río Gallegos shore (feet on row 77, as in the game).
     [[X[0], 30, 220, 5], [X[1], 60, 210, 4], [X[2], 0, 160, 3]].forEach(([sx, a, b, n]) => {
       for (let i = 0; i < n; i += 1) {
@@ -83,7 +90,7 @@
       }
     });
     // Our pickup.
-    truck.e = make('i', 'veh', layers.road);
+    truck.e = make('i', 'veh veh--mine', layers.road);
     truck.l = make('i', 'veh veh--light', layers.beams);
     styleVehicle(truck, VEH.camioneta, 'bordo');
   }
@@ -101,7 +108,8 @@
   const truck = { kind: 'camioneta', frame: 0 };
   const traffic = [];
   const penguins = [];
-  let spawnTimer = 0;
+  const shields = [], dust = [];
+  let spawnTimer = 0, dustTimer = 0;
 
   function styleVehicle(v, type, color) {
     v.type = type;
@@ -115,19 +123,20 @@
     v.e = make('i', 'veh veh--flip', layers.road);
     v.l = make('i', 'veh veh--flip veh--light', layers.beams);
     styleVehicle(v, type, pick(type.colors));
-    v.x = side > 0 ? cam + vw / 2 + rand(10, 60) : cam - vw / 2 - type.w - rand(10, 60);
+    v.x = side > 0 ? cam + vw / 2 + rand(10, 60) : cam - vw / 2 - type.w * VS - rand(10, 60);
     // keep a gap with the vehicles already in the lane
     for (const o of traffic) {
-      if (side > 0 && v.x < o.x + o.type.w + 24) v.x = o.x + o.type.w + rand(24, 70);
-      if (side < 0 && v.x + type.w > o.x - 24) v.x = o.x - type.w - rand(24, 70);
+      if (side > 0 && v.x < o.x + o.type.w * VS + 30) v.x = o.x + o.type.w * VS + rand(30, 90);
+      if (side < 0 && v.x + type.w * VS > o.x - 30) v.x = o.x - type.w * VS - rand(30, 90);
     }
     traffic.push(v);
     return v;
   }
   function placeVehicle(v, x, y, frames) {
     const f = Math.floor(v.frame) % frames;
-    const tr = `translate(${Math.round(x)}px,${y - v.type.h}px)`;
-    v.e.style.transform = v.l.style.transform = tr + (v.e.classList.contains('veh--flip') ? ' scaleX(-1)' : '');
+    const flip = v.e.classList.contains('veh--flip');
+    v.e.style.transform = v.l.style.transform =
+      `translate(${Math.round(x + (flip ? v.type.w * VS : 0))}px,${y - v.type.h * VS}px) scale(${flip ? -VS : VS},${VS})`;
     v.e.style.backgroundPosition = `${-f * v.type.w}px 0`;
     v.l.style.backgroundPosition = `${-(Math.floor(t * 6) % 3) * v.type.w}px 0`;
   }
@@ -142,12 +151,27 @@
       const v = traffic[i];
       v.x -= v.speed * dt;
       v.frame += v.speed * dt * 0.7;
-      if (v.x < cam - vw / 2 - 260 || v.x > cam + vw / 2 + 500) {
+      if (v.x < cam - vw / 2 - 320 || v.x > cam + vw / 2 + 600) {
         v.e.remove(); v.l.remove(); traffic.splice(i, 1);
       } else placeVehicle(v, v.x, FAR, SHEET_FRAMES[v.kind]);
     }
-    truck.frame += Math.abs(vel) * dt * 0.7;
-    placeVehicle(truck, cam - vw / 2 + vw * (narrow ? 0.1 : 0.17), NEAR, 24);
+    truck.frame += Math.abs(vel) * dt * 0.7 / VS;
+    const tx = cam - vw / 2 + vw * (narrow ? 0.06 : 0.15);
+    placeVehicle(truck, tx, NEAR, 24);
+    dustTimer -= dt;
+    if (Math.abs(vel) > 70 && dustTimer <= 0 && !reduce) {
+      dustTimer = 0.05;
+      const d = dust.find((p) => p.life <= 0);
+      if (d) Object.assign(d, { life: 1, x: tx + (vel > 0 ? 2 : VEH.camioneta.w * VS - 10), y: NEAR - 9, vx: -Math.sign(vel) * rand(8, 26), s: rand(0.5, 0.9) });
+    }
+    for (const d of dust) {
+      if (d.life <= 0) continue;
+      d.life -= dt * 1.1;
+      d.x += d.vx * dt;
+      d.y -= 5 * dt;
+      d.e.style.transform = `translate(${d.x.toFixed(1)}px,${d.y.toFixed(1)}px) scale(${(d.s + (1 - d.life) * 1.3).toFixed(2)})`;
+      d.e.style.opacity = Math.max(0, d.life * 0.55).toFixed(2);
+    }
   }
 
   /* ---------- Penguins (same rules as PenguinWalkers.cs) ---------- */
@@ -196,7 +220,7 @@
     groups.length = panels.length = 0;
     const overlay = $('overlay');
     P.stops.forEach((s, i) => {
-      const g = make('div', 'grp', layers.props, s.props(lang));
+      const g = make('div', `grp grp--${s.layout || 'ground'}`, layers.props, s.props(lang));
       g.dataset.w = s.w ?? 200;
       g.dataset.dx = s.dx ?? 20;
       g.querySelectorAll('.cust').forEach((c) => {
@@ -212,10 +236,12 @@
       for (const part of ['sky', 'ground', 'aside']) {
         if (!s[part]) continue;
         const box = make('div', `stop__${part}`, panel, s[part][lang]);
-        [...box.children].forEach((c) => c.classList.add('rv'));
+        [...box.children].forEach((c) => { if (!c.matches('.t, .logo')) c.classList.add('rv'); });
+        box.querySelectorAll('.t').forEach((h) => { h._type = window.PitchMotion?.prepTitle(h); });
       }
       panels.push(panel);
     });
+    panels.forEach((_, k) => hide(k));
     // Route bar
     const stopsList = $('routeStops');
     stopsList.innerHTML = '';
@@ -242,6 +268,7 @@
       const w = +g.dataset.w;
       g.style.left = `${narrow ? X[i] - w / 2 : X[i] + Math.min(+g.dataset.dx, vw / 2 - w - 6)}px`;
     });
+    shields.forEach(([e, x]) => { e.style.left = `${x - Math.min(vw / 2 - 10, 230)}px`; });
   }
 
   function activate(i) {
@@ -249,23 +276,41 @@
     if (active >= 0) {
       groups[active].classList.remove('on');
       panels[active].classList.remove('on');
+      hide(active);
     }
     active = i;
     panels.forEach((p, k) => p.setAttribute('aria-hidden', k === i ? 'false' : 'true'));
-    document.body.classList.toggle('hide-brand', i >= 0 && ['intro', 'end', 'wide'].includes(P.stops[i].layout));
+    document.body.classList.toggle('hide-brand', i >= 0 && !!P.stops[i].sky);
     if (i < 0) return;
     const g = groups[i];
     void g.offsetWidth; // restart CSS sequences (strikes, sign drop)
     g.classList.add('on');
     panels[i].classList.add('on');
-    const items = panels[i].querySelectorAll('.rv');
-    if (window.gsap && !reduce) {
-      gsap.killTweensOf(items);
-      gsap.fromTo(items, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.05 });
-    }
+    if (ready) reveal(i);
     $('live').textContent = `${P.stops[i].name[lang]}`;
     document.querySelectorAll('#routeStops button').forEach((b, k) => b.toggleAttribute('aria-current', k === i));
     history.replaceState(null, '', `${location.search}#${i + 1}`);
+  }
+
+  // Copy leaves hidden so the next arrival reveals it again instead of flashing the old state.
+  function hide(i) {
+    if (!window.gsap || reduce) return;
+    const p = panels[i];
+    gsap.killTweensOf(p.querySelectorAll('.rv'));
+    gsap.set(p.querySelectorAll('.rv'), { opacity: 0 });
+    p.querySelectorAll('.t').forEach((h) => h._type?.reset());
+    gsap.set(p.querySelectorAll('.logo'), { opacity: 0 });
+  }
+  function reveal(i) {
+    const p = panels[i], M = window.PitchMotion;
+    if (!M || !window.gsap || reduce) return;
+    const items = p.querySelectorAll('.rv');
+    gsap.killTweensOf(items);
+    gsap.fromTo(items, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.08, delay: 0.25 });
+    p.querySelectorAll('.logo').forEach((l, k) => { gsap.set(l, { opacity: 1 }); M.cascade(l, k * 0.2); });
+    p.querySelectorAll('.t').forEach((h) => h._type?.replay());
+    p.querySelectorAll('.k').forEach((k) => M.scramble(k));
+    p.querySelectorAll('[data-count]').forEach((c) => M.count(c, 0.3));
   }
 
   /* ---------- Navigation ---------- */
@@ -486,5 +531,25 @@
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
+
+  // Loading curtain (LoopSmith loader): the odometer follows the real image loading, then the curtain lifts.
+  if (ready) $('loader').remove();
+  else {
+    const curtain = window.LoopSmithMotion.loader($('loader'), { exit: 0.9, color: '#140c06', ease: 'power4.inOut' });
+    const urls = [...new Set([...document.querySelectorAll('img')].map((e) => e.src)
+      .concat(P.places.map((p) => new URL(`${A}scene/${p.img}.png`, location.href).href)))];
+    let loaded = 0, shown = 0;
+    urls.forEach((src) => { const im = new Image(); im.onload = im.onerror = () => { loaded += 1; }; im.src = src; });
+    const started = performance.now();
+    const tick = () => {
+      const real = performance.now() - started > 8000 ? 100 : (loaded / urls.length) * 100;
+      shown = Math.min(real, shown + 1.6);
+      curtain.setProgress(shown);
+      if (shown < 100) { requestAnimationFrame(tick); return; }
+      curtain.finish();
+      gsap.delayedCall(0.45, () => { ready = true; if (active >= 0) reveal(active); });
+    };
+    tick();
+  }
   window.__pitch = { state: () => ({ stop: active, cam, target, lang }), goTo, stops: X.length };
 })();
