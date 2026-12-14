@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parrilla 40 — Un viaje por la Ruta 40</title>
+  <meta name="description" content="Parrilla 40: una parrilla al costado de la Ruta 40. Presentación para publishers.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/img/ui/icono.png">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/pitch.css">
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/content.js" defer></script>
+  <script src="js/pitch.js" defer></script>
+</head>
+<body>
+  <main class="stage" id="stage" aria-roledescription="recorrido">
+    <div class="sky" id="sky" aria-hidden="true"></div>
+    <div class="scaled celest" id="celest" aria-hidden="true">
+      <i class="stars" id="stars"></i>
+      <img class="halo smooth" id="halo" src="assets/img/scene/halo-sol.png" alt="">
+      <img class="orb" id="sun" src="assets/img/scene/sol.png" alt="">
+      <img class="orb" id="moon" src="assets/img/scene/luna.png" alt="">
+    </div>
+    <div class="scaled world" id="world" aria-hidden="true">
+      <i class="clouds" id="cloudsFar"></i>
+      <i class="clouds" id="cloudsNear"></i>
+      <div class="layer" id="scenery"></div>
+      <div class="layer" id="road"></div>
+      <div class="layer" id="ground"></div>
+      <div class="layer" id="props"></div>
+    </div>
+    <div class="scaled lights" id="lights" aria-hidden="true"><div class="layer" id="beams"></div></div>
+    <div class="overlay" id="overlay"></div>
+
+    <header class="hud">
+      <p class="brand">Parrilla 40</p>
+      <div class="hud__right">
+        <p class="clock" aria-hidden="true"><img src="assets/img/ui/hud-icono-hora.png" alt=""><span id="clock">06:30</span></p>
+        <button type="button" class="tool" id="langBtn" lang="en">EN</button>
+        <button type="button" class="tool" id="fsBtn" aria-label="Pantalla completa (F)">⛶</button>
+      </div>
+    </header>
+    <nav class="route" id="route" aria-label="Paradas del recorrido">
+      <div class="route__track"><img class="route__car" id="routeCar" src="assets/img/vehicles/camioneta-bordo.png" alt=""></div>
+      <ol class="route__stops" id="routeStops"></ol>
+      <ol class="route__places" id="routePlaces" aria-hidden="true"></ol>
+      <p class="route__km" id="km" aria-hidden="true">KM 0</p>
+    </nav>
+    <p class="sr-only" id="live" aria-live="polite"></p>
+    <noscript><p class="noscript">Esta presentación necesita JavaScript. <a href="../">Volver a parrilla40.com.ar</a></p></noscript>
+  </main>
+</body>
+</html>
