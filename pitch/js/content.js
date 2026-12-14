@@ -13,6 +13,12 @@
   const cust = (n, mood, x, y, off = 0) => `<i class="cust" data-n="${n}" data-mood="${mood}" data-off="${off}" style="${pos(x, y)}"></i>`;
   const label = (text, x, y, w, cls = '') => `<span class="wl ${cls}" style="${pos(x, y, w)}">${text}</span>`;
   const bubble = (html, x, y, w, cls = '') => `<div class="bub ${cls}" style="${pos(x, y, w)}">${html}</div>`;
+  // The stall counter that customers stand behind.
+  const counter = (x, w, h = 80, y = 168) => `<i class="tile" style="left:${x}px;top:${y}px;width:${w}px;height:13px;background-image:url(${A}stall/mostrador-borde.png)"></i>` +
+    `<i class="tile" style="left:${x}px;top:${y + 13}px;width:${w}px;height:${h}px;background-image:url(${A}stall/mostrador-frente.png)"></i>`;
+  // Sparks rising from the coals.
+  const embers = (x, w, y, n) => Array.from({ length: n }, (_, i) =>
+    `<i class="ember" style="left:${(x + ((i * 37) % w)).toFixed(0)}px;top:${y}px;--dx:${((i * 53) % 17) - 8}px;animation-delay:${(-i * 0.37).toFixed(2)}s;animation-duration:${(1.8 + ((i * 7) % 10) / 10).toFixed(1)}s"></i>`).join('');
   const STATES = ['crudo', 'jugoso', 'hecho', 'muy-hecho', 'pasado', 'quemado'];
   const STATE_NAMES = T(['Crudo', 'Jugoso', 'Hecho', 'Bien hecho', 'Pasado', 'Quemado'], ['Raw', 'Rare', 'Medium', 'Well done', 'Overdone', 'Burnt']);
 
@@ -62,6 +68,7 @@
           return im('stall/parrilla', 0, 166, 200) +
             '<i class="glow glow--grill" style="left:10px;top:172px;width:180px;height:66px"></i>' +
             cuts.map(([c, x, y], i) => seq(STATES.slice(0, 4).map((s) => `food/${c}-${s}`), x, y, 0, 0.3, i * 0.7, 'sizzle')).join('') +
+            embers(16, 168, 186, 16) +
             [20, 70, 120, 160].map((x, i) => `<i class="puff" style="left:${x}px;top:176px;animation-delay:${-i * 1.1}s"></i>`).join('');
         }
       },
@@ -69,9 +76,12 @@
       /* 2 · The opening --------------------------------------------------------------------- */
       {
         name: T('La oportunidad', 'The opening'),
+        sky: T(
+          '<p class="stat">+<b data-count="250">250</b>%</p><p class="stat__l">creció lo cozy en Steam desde 2024</p>',
+          '<p class="stat">+<b data-count="250">250</b>%</p><p class="stat__l">cozy growth on Steam since 2024</p>'),
         ground: T(
-          '<p class="k">La oportunidad</p><h2 class="t">En Steam hay sushi, pizza y ramen. Asado argentino, <em>ninguno.</em></h2><p class="b">Mientras tanto, lo cozy no para: la etiqueta creció más de 250 % en Steam desde 2024. La parrilla todavía no tiene su juego.</p><p class="src">Fuente: PC Gamer, 2026</p>',
-          '<p class="k">The opening</p><h2 class="t">Steam has sushi, pizza and ramen. Argentine asado? <em>None.</em></h2><p class="b">Meanwhile, cozy keeps growing: the tag is up more than 250% on Steam since 2024. The grill still doesn’t have its game.</p><p class="src">Source: PC Gamer, 2026</p>'),
+          '<p class="k">La oportunidad</p><h2 class="t">En Steam hay sushi, pizza y ramen. Asado argentino, <em>ninguno.</em></h2><p class="b">Lo cozy no para de crecer y la parrilla todavía no tiene su juego.</p><p class="src">Fuente: PC Gamer, 2026</p>',
+          '<p class="k">The opening</p><h2 class="t">Steam has sushi, pizza and ramen. Argentine asado? <em>None.</em></h2><p class="b">Cozy keeps growing, and the grill still doesn’t have its game.</p><p class="src">Source: PC Gamer, 2026</p>'),
         w: 190,
         props: (l) => {
           const yes = l === 'es' ? 'SÍ' : 'YES';
@@ -95,8 +105,7 @@
             [[16, 'choripan-hecho', 0], [90, 'vacio-jugoso', 1], [164, 'tira-hecho', 2]].map(([x, f, i]) =>
               bubble(`<img src="${A}food/${f}.png" alt="">${orders[i]}`, x - 4, 64, 52, 'bub--order') +
               `<i class="pat" style="left:${x + 6}px;top:90px"><b style="animation-delay:${-i * 2.6}s"></b></i>`).join('') +
-            `<i class="tile" style="left:0;top:168px;width:222px;height:13px;background-image:url(${A}stall/mostrador-borde.png)"></i>` +
-            `<i class="tile" style="left:0;top:181px;width:222px;height:80px;background-image:url(${A}stall/mostrador-frente.png)"></i>` +
+            counter(0, 222) +
             im('food/choripan-hecho', 132, 160, 0) + im('food/salsa-criolla', 112, 152, 0);
         }
       },
@@ -114,7 +123,7 @@
           const subs = l === 'es' ? ['Hasta 3 brasas por celda', 'Al plato o al pan'] : ['Up to 3 embers per cell', 'On a plate or in bread'];
           return '<i class="glow glow--sm" style="left:6px;top:178px;width:64px;height:40px"></i>' +
             im('coal/carbon-prendido-fase-3', 8, 192, 26) + im('coal/carbon-prendido-fase-2', 42, 194, 24) +
-            seq(coal, 22, 176, 30, 1.1) + im('ui/cursor-pala', 52, 168, 18, '', 'transform:rotate(-20deg)') +
+            seq(coal, 22, 176, 30, 1.1) + embers(10, 52, 196, 7) + im('ui/cursor-pala', 52, 168, 18, '', 'transform:rotate(-20deg)') +
             seq(STATES.map((s) => `food/vacio-${s}`), 92, 184, 48, 0.9) +
             im('stall/tabla', 160, 190, 70) + im('food/choripan-hecho', 168, 190, 36) +
             im('food/salsa-criolla', 206, 174, 13) + im('food/chimichurri', 218, 178, 11) + im('food/papas-fritas', 200, 196, 18) +
@@ -132,10 +141,10 @@
           '<p class="k">La presión</p><h2 class="t">Cuatro minutos por jornada. <em>Ni uno más.</em></h2><p class="b">Cada cliente tiene su paciencia. Si se van tres enojados, te clavan el cartel y cerrás por hoy. Partidas cortas, intensas y siempre para una más.</p>',
           '<p class="k">The pressure</p><h2 class="t">Four minutes per shift. <em>Not one more.</em></h2><p class="b">Every customer has their patience. Three angry ones and they nail the sign on you: closed for the day. Short, intense runs that always ask for one more.</p>'),
         w: 220,
-        props: (l) => cust(3, 'enojado', 6, 96) +
-          bubble(`<img src="${A}food/vacio-quemado.png" alt="">${l === 'es' ? 'Esto es carbón, no carne.' : 'That’s charcoal, not meat.'}`, 52, 72, 118, 'bub--say') +
-          `<div class="strikes" style="${pos(120, 118)}">${[0, 1, 2].map((i) => `<span><img src="${A}ui/hud-casilla.png" alt=""><img class="x" style="animation-delay:${0.6 + i * 0.7}s" src="${A}ui/hud-strike-x.png" alt=""></span>`).join('')}</div>` +
-          `<div class="faja" style="${pos(64, 178, 150)}"><img src="${A}ui/faja-clausurado.png" alt=""><span>${l === 'es' ? 'CLAUSURADO' : 'CLOSED'}</span></div>`
+        props: (l) => cust(3, 'enojado', 20, 96) + counter(0, 220) +
+          bubble(`<img src="${A}food/vacio-quemado.png" alt="">${l === 'es' ? 'Esto es carbón, no carne.' : 'That’s charcoal, not meat.'}`, 34, 72, 118, 'bub--say') +
+          `<div class="strikes" style="${pos(86, 40)}">${[0, 1, 2].map((i) => `<span><img src="${A}ui/hud-casilla.png" alt=""><img class="x" style="animation-delay:${0.6 + i * 0.7}s" src="${A}ui/hud-strike-x.png" alt=""></span>`).join('')}</div>` +
+          `<div class="faja" style="${pos(60, 174, 150)}"><img src="${A}ui/faja-clausurado.png" alt=""><span>${l === 'es' ? 'CLAUSURADO' : 'CLOSED'}</span></div>`
       },
 
       /* 6 · The road is the progression ----------------------------------------------------- */
@@ -183,9 +192,9 @@
           '<ul class="pillars"><li><img src="assets/img/food/choripan-hecho.png" alt=""><b>Identidad</b>Asado, choripán y clientes que hablan como se habla en la ruta.</li><li><img src="assets/img/food/vacio-jugoso.png" alt=""><b>Se lee solo</b>El cliente pide jugoso y ya sabés qué hacer.</li><li><img src="assets/img/ui/hud-icono-hora.png" alt=""><b>Hecho para clips</b>Jornadas de cuatro minutos, ideales para streams y videos cortos.</li><li><img src="assets/img/vehicles/camioneta-bordo.png" alt=""><b>Un viaje</b>La Ruta 40 entera como mapa de progreso.</li></ul>',
           '<ul class="pillars"><li><img src="assets/img/food/choripan-hecho.png" alt=""><b>Identity</b>Asado, choripán and customers who talk the way the road talks.</li><li><img src="assets/img/food/vacio-jugoso.png" alt=""><b>Reads itself</b>The customer asks for rare and you already know what to do.</li><li><img src="assets/img/ui/hud-icono-hora.png" alt=""><b>Made for clips</b>Four-minute shifts, ideal for streams and short videos.</li><li><img src="assets/img/vehicles/camioneta-bordo.png" alt=""><b>A road trip</b>All of Route 40 as the progression map.</li></ul>'),
         w: 200,
-        props: (l) => cust(5, 'idle', 30, 78) + cust(4, 'idle', 128, 80, 4) +
-          bubble(l === 'es' ? '¡Me alegraste el viaje!' : 'You made my trip!', 8, 50, 74, 'bub--say bub--happy') +
-          bubble(l === 'es' ? '¡Qué joyita, maestro!' : 'What a gem, chef!', 112, 54, 74, 'bub--say bub--happy')
+        props: (l) => cust(5, 'idle', 30, 84) + cust(4, 'idle', 128, 86, 4) + counter(0, 200, 10, 156) +
+          bubble(l === 'es' ? '¡Me alegraste el viaje!' : 'You made my trip!', 17, 70, 74, 'bub--say bub--happy') +
+          bubble(l === 'es' ? '¡Qué joyita, maestro!' : 'What a gem, chef!', 115, 90, 74, 'bub--say bub--happy')
       },
 
       /* 9 · Where it stands ----------------------------------------------------------------- */
