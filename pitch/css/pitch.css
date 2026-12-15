@@ -198,9 +198,9 @@ button { font: inherit; color: inherit; }
 .contact a { color: var(--gold); text-decoration: none; border-bottom: 2px solid rgba(255, 192, 67, .4); padding-bottom: .1em; }
 .contact a:hover, .contact a:focus-visible { border-color: var(--gold); outline: none; }
 
-/* why: four pillars across */
+/* why: three pillars across */
 .stop--wide .stop__ground { width: calc(100vw - var(--padx) * 2); top: calc(var(--gy) + var(--u) * 26px); } /* below the counter */
-.pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 7px); }
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(var(--u) * 7px); }
 .pillars li { border-top: 2px solid rgba(255, 192, 67, .55); padding-top: .9em; font-size: max(15px, calc(var(--u) * 4.8px)); line-height: 1.45; color: var(--cream-dim); }
 .pillars img { height: 2.4em; width: auto; image-rendering: pixelated; margin-bottom: .7em; display: block; }
 .pillars b { display: block; font-family: var(--pixel); font-weight: 400; text-transform: uppercase; color: var(--gold); letter-spacing: .06em;
