@@ -217,8 +217,8 @@
           '<p class="logo logo--end">Parrilla 40</p><p class="logo-sub">Parrilla rutera</p>',
           '<p class="logo logo--end">Parrilla 40</p><p class="logo-sub">Roadside grill</p>'),
         ground: T(
-          '<h2 class="t t--center">La Ruta 40 sigue hasta La Quiaca.</h2><p class="b b--center">Buscamos un publisher para hacer el viaje completo.</p><p class="contact"><a href="https://parrilla40.com.ar/">parrilla40.com.ar</a></p>',
-          '<h2 class="t t--center">Route 40 goes all the way to La Quiaca.</h2><p class="b b--center">We’re looking for a publisher to make the whole trip with us.</p><p class="contact"><a href="https://parrilla40.com.ar/">parrilla40.com.ar</a></p>'),
+          '<h2 class="t t--center">La Ruta 40 sigue hasta La Quiaca.</h2><p class="b b--center">Buscamos un publisher para hacer el viaje completo.</p><p class="contact"><a href="https://parrilla40.com.ar/">parrilla40.com.ar</a> · <a href="presupuesto.html">Presupuesto →</a></p>',
+          '<h2 class="t t--center">Route 40 goes all the way to La Quiaca.</h2><p class="b b--center">We’re looking for a publisher to make the whole trip with us.</p><p class="contact"><a href="https://parrilla40.com.ar/">parrilla40.com.ar</a> · <a href="presupuesto.html?lang=en">Budget →</a></p>'),
         w: 0, dx: 80,
         props: (l) => '<i class="post" style="left:40px;top:96px;height:62px"></i>' +
           `<div class="gsign gsign--dest" style="${pos(0, 52, 84)}"><p class="hl"><span>${l === 'es' ? 'NORTE' : 'NORTH'}</span></p><p><span>LA QUIACA</span><span>→</span></p></div>` +
