@@ -68,6 +68,17 @@ const ARRIVE = 3800; // the camera needs a moment to drive from one stop to the 
     await page.keyboard.press('Tab');
     assert.ok(await page.evaluate(() => !!document.activeElement.closest('.hud, .route')), 'Tab lands on a control');
 
+    // Final stop: LATAM-only simulator, and input does not move the camera.
+    await page.keyboard.press('End');
+    await page.waitForTimeout(ARRIVE + 2500);
+    const finance = page.locator('.stop--finance');
+    assert.match(await finance.locator('[data-finance-be]').innerText(), /33[.,]682/);
+    await finance.locator('[data-finance-copies]').fill('50000');
+    assert.match(await finance.locator('[data-finance-profit]').innerText(), /49[.,]004[.,]12/);
+    assert.equal((await state(page)).stop, total - 1);
+    await page.getByRole('button', { name: /6:/ }).click();
+    await page.waitForTimeout(ARRIVE + 2500);
+
     // Language: button and L key switch copy, html lang and the URL.
     await page.locator('#langBtn').click();
     await page.waitForTimeout(400);

@@ -25,7 +25,7 @@ English. Reduced motion jumps between stops instead of driving. No audio.
 
 1. Departure (logo) · 2. The ritual (asado) · 3. The opening (Steam has no Argentine asado game; cozy growth)
 · 4. The game · 5. How it plays · 6. The pressure · 7. The road is the progression · 8. Between shifts
-· 9. Why Parrilla 40 · 10. Where it stands · 11. The road goes on (contact).
+· 9. Why Parrilla 40 · 10. Where it stands · 11. The road goes on (contact) · 12. Financial appendix (LATAM-only sales simulator).
 
 ## Editing
 

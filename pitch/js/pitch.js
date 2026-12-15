@@ -23,6 +23,7 @@
 
   const X = P.stops.map((_, i) => P.first + i * P.spacing);
   const START = X[0], END = X[X.length - 1];
+  const STORY_END = X[X.length - 2]; // preserve the original day cycle and mileage before the financial appendix
   const bound = (p) => (p.from === 0 ? START - 2000 : (X[p.from - 1] + X[p.from]) / 2);
 
   let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'es';
@@ -204,6 +205,31 @@
   const groups = [], panels = [];
   const CUST = { 1: [5, 2], 2: [4, 2], 3: [5, 2], 4: [4, 2], 5: [4, 3], 6: [5, 2] };
 
+  let financeCopies = 1000;
+  function bindFinance(panel) {
+    const number = panel.querySelector('[data-finance-copies]');
+    if (!number) return;
+    const slider = panel.querySelector('[data-finance-slider]');
+    const total = 100 + 418000 / 1700 + 1400 * 6 * 12;
+    const net = 4.29 * .7;
+    const locale = lang === 'es' ? 'es-AR' : 'en-US';
+    const usd = n => new Intl.NumberFormat(locale, {style:'currency',currency:'USD',currencyDisplay:'code',minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+    const write = (key,value) => { panel.querySelector('[data-finance-'+key+']').textContent = value; };
+    function draw() {
+      number.value = financeCopies;
+      slider.value = Math.min(financeCopies, Number(slider.max));
+      write('total',usd(total));
+      write('ars','ARS '+Math.round(total*1700).toLocaleString(locale));
+      write('be',Math.ceil(total/net).toLocaleString(locale));
+      write('net',usd(financeCopies*net));
+      write('profit',usd(financeCopies*net-total));
+      panel.querySelector('[data-finance-profit]').classList.toggle('positive',financeCopies*net>=total);
+    }
+    number.addEventListener('input',()=>{if(number.value!=='' && number.validity.valid){financeCopies=Number(number.value);draw();}});
+    slider.addEventListener('input',()=>{financeCopies=Number(slider.value);draw();});
+    draw();
+  }
+
   function render() {
     const ui = P.ui[lang];
     document.documentElement.lang = lang;
@@ -239,6 +265,7 @@
         [...box.children].forEach((c) => { if (!c.matches('.t, .logo')) c.classList.add('rv'); });
         box.querySelectorAll('.t').forEach((h) => { h._type = window.PitchMotion?.prepTitle(h); });
       }
+      bindFinance(panel);
       panels.push(panel);
     });
     panels.forEach((_, k) => hide(k));
@@ -279,7 +306,7 @@
       hide(active);
     }
     active = i;
-    panels.forEach((p, k) => p.setAttribute('aria-hidden', k === i ? 'false' : 'true'));
+    panels.forEach((p, k) => { p.setAttribute('aria-hidden', k === i ? 'false' : 'true'); if (p.classList.contains('stop--finance')) p.inert = k !== i; });
     document.body.classList.toggle('hide-brand', i >= 0 && !!P.stops[i].sky);
     if (i < 0) return;
     const g = groups[i];
@@ -334,13 +361,14 @@
   }
 
   addEventListener('wheel', (e) => {
+    if (e.target.closest('.finance-card')) return;
     e.preventDefault();
     const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
     nudge(((Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * k) / u * 0.9);
   }, { passive: false });
 
   addEventListener('keydown', (e) => {
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input')) return;
     const k = e.key;
     if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) {
       if (k === 'Enter' && e.target.closest('button')) return;
@@ -359,7 +387,7 @@
   let drag = null;
   const stage = $('stage');
   stage.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('button, a') || e.button > 0) return;
+    if (e.target.closest('button, a, .finance-card') || e.button > 0) return;
     drag = { x: e.clientX, y: e.clientY, t: performance.now(), v: 0 };
     stage.setPointerCapture(e.pointerId);
     stage.classList.add('dragging');
@@ -442,7 +470,7 @@
     vel = lerp(vel, (cam - prev) / Math.max(dt, 1e-3), 0.25);
 
     const prog = clamp((cam - START) / (END - START), 0, 1);
-    const hour = 6.5 + prog * 14.5;
+    const hour = 6.5 + clamp((cam - START) / (STORY_END - START), 0, 1) * 14.5;
 
     // Layers
     for (const [id, f] of [['scenery', SCEN], ['road', 1], ['ground', 1], ['props', 1], ['beams', 1]]) {
@@ -507,7 +535,7 @@
     // HUD
     const m = Math.round((hour * 60) / 5) * 5;
     $('clock').textContent = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-    const anchors = P.places.map((p) => [Math.max(bound(p), START), p.km]).concat([[END, P.kmEnd]]);
+    const anchors = P.places.map((p) => [Math.max(bound(p), START), p.km]).concat([[STORY_END, P.kmEnd]]);
     let km = 0;
     for (let i = 0; i < anchors.length - 1; i += 1) {
       if (cam <= anchors[i + 1][0]) { km = lerp(anchors[i][1], anchors[i + 1][1], clamp((cam - anchors[i][0]) / (anchors[i + 1][0] - anchors[i][0]), 0, 1)); break; }
