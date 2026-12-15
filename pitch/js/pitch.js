@@ -23,7 +23,7 @@
 
   const X = P.stops.map((_, i) => P.first + i * P.spacing);
   const START = X[0], END = X[X.length - 1];
-  const STORY_END = X[X.length - 2]; // preserve the original day cycle and mileage before the financial appendix
+
   const bound = (p) => (p.from === 0 ? START - 2000 : (X[p.from - 1] + X[p.from]) / 2);
 
   let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'es';
@@ -361,7 +361,8 @@
   }
 
   addEventListener('wheel', (e) => {
-    if (e.target.closest('.finance-card')) return;
+    const card = e.target.closest('.finance-card');
+    if (card && (e.target.closest('input') || card.scrollHeight > card.clientHeight)) return;
     e.preventDefault();
     const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
     nudge(((Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * k) / u * 0.9);
@@ -470,7 +471,7 @@
     vel = lerp(vel, (cam - prev) / Math.max(dt, 1e-3), 0.25);
 
     const prog = clamp((cam - START) / (END - START), 0, 1);
-    const hour = 6.5 + clamp((cam - START) / (STORY_END - START), 0, 1) * 14.5;
+    const hour = 6.5 + prog * 14.5;
 
     // Layers
     for (const [id, f] of [['scenery', SCEN], ['road', 1], ['ground', 1], ['props', 1], ['beams', 1]]) {
@@ -535,7 +536,7 @@
     // HUD
     const m = Math.round((hour * 60) / 5) * 5;
     $('clock').textContent = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-    const anchors = P.places.map((p) => [Math.max(bound(p), START), p.km]).concat([[STORY_END, P.kmEnd]]);
+    const anchors = P.places.map((p) => [Math.max(bound(p), START), p.km]).concat([[END, P.kmEnd]]);
     let km = 0;
     for (let i = 0; i < anchors.length - 1; i += 1) {
       if (cam <= anchors[i + 1][0]) { km = lerp(anchors[i][1], anchors[i + 1][1], clamp((cam - anchors[i][0]) / (anchors[i + 1][0] - anchors[i][0]), 0, 1)); break; }
