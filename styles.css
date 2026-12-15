@@ -792,6 +792,7 @@ img{max-width:100%;display:block}
   .nav>.btn--sm+.site-tools{margin-left:auto}
   .nav__links{display:none}
   .hero__stats li{min-width:calc(50% - 6px)}
+  .hero__cta .btn{width:min(100%,320px)}
   .cooker__labels button{min-width:64px;font-size:11px}
   .cooker__cutrow{justify-content:center}
   .cust{width:calc(25% - 8px)}

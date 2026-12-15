@@ -76,7 +76,7 @@ function translate(html, page) {
     // Every page is a directory: "/x/" in Spanish, "/x/en/" in English.
     .replace(/href="\/"/g, 'href="/en/"')
     .replace(/href="\/(preguntas|wishlist|privacidad|terminos|almacenamiento|retirar-aviso)\/"/g, 'href="/$1/en/"')
-    .replace(/href="\/pitch\/"/g, 'href="/pitch/?lang=en"')
+    .replace(/href="\/(pitch|roadmap)\/"/g, 'href="/$1/?lang=en"')
     .replace(/<a class="site-control"[^>]+data-language-link>EN<\/a>/g, match => match
       .replace(/href="[^"]+"/, `href="/${spanish.path}"`)
       .replace('lang="en"', 'lang="es"').replace('hreflang="en"', 'hreflang="es"')
