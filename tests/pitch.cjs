@@ -72,9 +72,9 @@ const ARRIVE = 3800; // the camera needs a moment to drive from one stop to the 
     await page.keyboard.press('End');
     await page.waitForTimeout(ARRIVE + 2500);
     const finance = page.locator('.stop--finance');
-    assert.match(await finance.locator('[data-finance-be]').innerText(), /33[.,]682/);
+    assert.match(await finance.locator('[data-finance-be]').innerText(), /12[.,]104/);
     await finance.locator('[data-finance-copies]').fill('50000');
-    assert.match(await finance.locator('[data-finance-profit]').innerText(), /49[.,]004[.,]12/);
+    assert.match(await finance.locator('[data-finance-profit]').innerText(), /113[.,]804[.,]12/);
     assert.equal((await state(page)).stop, total - 1);
     await page.getByRole('button', { name: /6:/ }).click();
     await page.waitForTimeout(ARRIVE + 2500);

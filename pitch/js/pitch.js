@@ -210,7 +210,7 @@
     const number = panel.querySelector('[data-finance-copies]');
     if (!number) return;
     const slider = panel.querySelector('[data-finance-slider]');
-    const total = 100 + 418000 / 1700 + 1400 * 6 * 12;
+    const total = 100 + 418000 / 1700 + 500 * 6 * 12;
     const net = 4.29 * .7;
     const locale = lang === 'es' ? 'es-AR' : 'en-US';
     const usd = n => new Intl.NumberFormat(locale, {style:'currency',currency:'USD',currencyDisplay:'code',minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
